@@ -128,7 +128,7 @@ ai_images:
   flux_model: "fal-ai/flux/dev"
   flux_fallback: "fal-ai/flux/schnell"
   max_per_video_flux: 4
-  max_per_video: 2
+  max_per_video: 6
   rescue_budget: 6
   model: "gemini-3-flash-image"
   fallback_models: ["gemini-3.5-flash-lite", "gemini-2.5-flash-image"]
@@ -149,7 +149,7 @@ short:
   music_volume: 0.18
   loop_tail_seconds: 0.20
   tts_speed: 1.0
-  ai_images_max: 1
+  ai_images_max: 5
   ai_images_max_flux: 2
   visual_beats:
     enabled: true
