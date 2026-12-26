@@ -1,100 +1,53 @@
-# ── Faceless Autopilot configuration ─────────────────────────────
+# ── Faceless Autopilot configuration (YUVI Edition) ──────────────
 # Edit this file on GitHub (pencil icon) — no other setup needed.
 
 channel:
-  # The seed for ALL auto-generated topics. Change this to pivot the channel.
-  # ── 2026-08 PIVOT (docs/CASE_FILE_PIVOT.md): from mixed science/what-if
-  # explainers to ONE identity — real-case investigation mysteries. ──
   niche: >
-    SURAAGNAMA (सुरागनामा — "the record of clues") is a Hindi
-    real-mystery INVESTIGATION channel. Every
-    long-form episode opens ONE real, documented, unexplained case and
-    walks the viewer through the evidence like a detective working the
-    file. The channel promise never changes: "एक असली केस, असली सबूत, और एक
-    सवाल जिसका जवाब आज तक नहीं मिला।" CASE FAMILIES (rotate; never let one
-    dominate): (1) DISAPPEARANCES & STRANGE DEATHS of real people (Dyatlov
-    Pass, Yuba County Five, Flannan Isles) — the core family: human beings
-    first, objects second; (2) INDIAN CASES every 2nd or 3rd episode
-    (Roopkund skeleton lake, the Stoneman killings, Jatinga) — closer to
-    the audience and untouched in this format in Hindi; (3) MARITIME &
-    EXPEDITION mysteries (Mary Celeste, Franklin Expedition, Oak Island);
-    (4) SCIENTIFIC ANOMALIES with real investigations (the Bloop,
-    Hessdalen lights) capped at ~1 in 4 episodes — human-centered cases
-    outperform object/anomaly cases. ONE-BREATH TEST for every topic: the
-    premise, spoken in one plain-Hindi sentence with ZERO unfamiliar
-    proper nouns, must make a stranger ask a question back. Hard rules:
-    real documented cases only, told evidence-first — investigation
-    records, named sources, competing theories weighed honestly, and an
-    ending that admits exactly what remains unexplained. NEVER assert a
-    supernatural, paranormal or conspiracy explanation as fact (report
-    them only as beliefs some hold). NON-GRAPHIC ALWAYS: the camera stays
-    on clues, documents, maps, places and timelines — never gore, bodies
-    or suffering (advertiser-safe real mystery, not true-crime shock).
-    No cases fresher than ~15 years, no ongoing investigations or trials,
-    no living private individuals as subjects, no recent news, no
-    religion or mythology, no politics. Every topic must be illustrable
-    with full-frame stock footage, AI stills, maps and documents —
-    long-deceased people may be referenced respectfully,
-    never depicted with recognizable faces.
-  tone: "शांत जांचकर्ता — a calm investigator laying out evidence; suspenseful and respectful, never shouty or sensational"
-  audience: "Hindi-speaking viewers who love solving real mysteries — evidence, competing theories, and questions nobody has answered"
+    YUVI is a Hindi personal finance, banking, cyber safety and government
+    rules explainer channel. Every video explains ONE practical money,
+    fraud-refund, tax, SIP, insurance or online-safety rule in simple Hindi
+    with exact numbers, deadlines, and actionable steps for common Indian
+    families. Topics include RBI rules, online fraud refunds (1930 / cyber
+    portal), UPI safety, income tax, savings schemes and smart money habits.
+    Tone is helpful, alert and easy to share with family on WhatsApp.
+  tone: "सरल और सचेत करने वाला — आम आदमी की भाषा में पैसे और सुरक्षा की सटीक जानकारी"
+  audience: "हिंदी बोलने वाले आम भारतीय दर्शक और परिवार जो पैसे, बैंकिंग, टैक्स और ऑनलाइन सुरक्षा के नियम जानना चाहते हैं"
   language: "hi-IN"        # BCP-47; drives script language + Sarvam TTS.
-                           # Switch back to "en-us" for English.
-  wpm: 130                 # spoken words/minute (Hindi narration ~130; English 150)
+  wpm: 130                 # spoken words/minute (Hindi narration ~130)
 
 video:
-  # ADAPTIVE length (same philosophy as the Shorts band): the story decides
-  # its natural end inside [min_minutes, max_minutes]. Word budget enforced
-  # pre-TTS (see channel.wpm).
-  #
-  # 2026-08: band lowered 15-20 -> 8-12. Current long-form AVD is 1:30-2:20;
-  # viewers watch MINUTES, not percentages, so a 16-min video would show
-  # ~15-20% average-viewed and poison the browse signal. EARN length first.
-  # PROMOTION RULE (docs/CASE_FILE_PIVOT.md): raise the band to 12-15 (then
-  # 15-20) only after 3 consecutive uploads hold average view duration
-  # above ~4.5 minutes with a gradual (not cliff-shaped) retention curve.
-  min_minutes: 8
-  max_minutes: 12
-  target_minutes: 10       # band midpoint — planning fallback + analytics
-                           # overrides collapse the band to this single value
-  scenes_min: 10           # ~45-60s per scene across the 8-12 min band
-  scenes_max: 16
+  min_minutes: 5
+  max_minutes: 10
+  target_minutes: 7
+  scenes_min: 8
+  scenes_max: 14
   width: 1920
   height: 1080
   fps: 30
   bitrate: "6000k"
-  crossfade: 0.25          # short, quiet dissolve between spoken sections
-  max_shot_seconds: 8      # let one strong visual carry a complete idea
-  outro_seconds: 0         # finish on the final full-frame story shot
+  crossfade: 0.25
+  max_shot_seconds: 8
+  outro_seconds: 0
 
-# Retention story engine — deterministic pre-TTS audit of the script's
-# curiosity architecture (promise ladder, reveal placement, open loops,
-# reward gaps, flat progress, claim/display sync). Failures trigger up to
-# max_revisions free repair calls; what happens after that is `gate`:
-#   off   = report only
-#   draft = render normally, mark the release ⚠️ REVIEW   (default)
-#   block = stop BEFORE voice spend (strictest; skips that day's video)
 retention:
   enabled: true
   gate: "draft"
   max_revisions: 2
-  reveal_min_frac: 0.55      # main reveal lands at 55-85% of the words —
-  reveal_max_frac: 0.85      # reward early, then deepen (reference-channel study)
-  max_open_loops: 2          # concurrent major open questions
-  max_reward_gap_words: 60   # ≈25s at real pace without a meaningful reward
-  max_same_role_run: 2       # no 3 consecutive scenes with one narrative role
-  engine_active_until: 0.75  # milestone variable must keep moving until here
-  rehook_tolerance: 0.12     # re-hook must exist near 25/50/75% (±12%)
-  duration_tolerance: 0.10   # rendered narration within ±10% of target
+  reveal_min_frac: 0.55
+  reveal_max_frac: 0.85
+  max_open_loops: 2
+  max_reward_gap_words: 60
+  max_same_role_run: 2
+  engine_active_until: 0.75
+  rehook_tolerance: 0.12
+  duration_tolerance: 0.10
 
-# Long-form quality system. The free Gemini beat-planning pass binds each
-# spoken idea to a concrete visual instead of rotating loosely related assets.
 longform_quality:
   visual_beats:
     enabled: true
-    hook_max_seconds: 4.0  # hook stays alert without becoming a montage
-    max_seconds: 8.0       # visual changes follow ideas, not a rapid timer
-    min_seconds: 3.5       # merge tiny beats that read as accidental cuts
+    hook_max_seconds: 4.0
+    max_seconds: 8.0
+    min_seconds: 3.5
     min_per_scene: 2
     max_per_scene: 10
   dynamic_music:
@@ -106,94 +59,62 @@ longform_quality:
     urgent_factor: 0.66
   render_qc:
     enabled: true
-    gate: true             # failed semantic/source-policy checks draft release
+    gate: true
     min_semantic_coverage: 0.90
     max_asset_uses: 2
-    blank_frames:          # last-resort scan of the DELIVERED pixels: a run of
-      enabled: true        # flat/solid frames drafts the release
+    blank_frames:
+      enabled: true
       sample_fps: 6
-      max_luma_span: 32    # 8-bit Y range inside the HUD-free crop
-      min_seconds: 0.6     # longer than the scene crossfade
+      max_luma_span: 32
+      min_seconds: 0.6
 
 tts:
-  engine: "sarvam"         # "sarvam" = your cloned Hindi voice (bulbul:v3).
-                           # Auto-falls back to Kokoro if the API fails.
-                           # Set to "kokoro" to force the free offline voice.
+  engine: "sarvam"
   sarvam_model: "bulbul:v3"
-  sarvam_speaker: "amit"   # used ONLY if the SARVAM_SPEAKER secret is missing.
-                           # Your cloned voice ID belongs in the secret.
-  temperature: 0.6         # bulbul:v3 expressiveness (0.01-2.0)
-  speed: 0.95              # pace for BOTH engines (Sarvam pace / Kokoro speed)
-  voice: "hm_omega"        # Kokoro fallback voice (Hindi): hf_alpha, hf_beta,
-                           # hm_omega, hm_psi
-  fail_on_fallback: false  # true = fail workflow after preserving a draft for inspection
+  sarvam_speaker: "amit"
+  temperature: 0.6
+  speed: 0.95
+  voice: "hm_omega"
+  fail_on_fallback: false
 
 llm:
-  provider: "openai"       # "openai" = GPT writes the scripts when the
-                           # OPENAI_API_KEY secret exists; failures fall
-                           # back to Claude (if keyed), then Gemini free
-                           # tier — a scheduled run never blocks on a
-                           # provider outage. "auto" = same chain;
-                           # "anthropic"/"gemini" pin those instead.
-  openai_model: "gpt-5.6-terra"  # 2026-08 switch: Terra ($2.50/M in,
-                                 # $15/M out) writes long-form + Shorts.
-                                 # If a name 404s the pipeline asks the API
-                                 # what GPT-5.x YOUR key has and self-heals.
+  provider: "gemini"       # Seedha Gemini use hoga kyunki OpenAI/Anthropic key nahi hai
+  openai_model: "gpt-5.6-terra"
   openai_fallback_models: ["gpt-5.6-luna"]
-  anthropic_model: "claude-sonnet-4-6" # newest sonnet this key actually
-                                       # serves (claude-sonnet-5 404s on the
-                                       # generate endpoint — Test Script #2).
-                                       # If a name 404s, the pipeline asks the
-                                       # API what models YOUR key has and
-                                       # self-heals to the newest sonnet/haiku
+  anthropic_model: "claude-sonnet-4-6"
   anthropic_fallback_models: ["claude-sonnet-4-5", "claude-haiku-4-5-20251001"]
-  model: "gemini-3.6-flash"
-  # tried in order if the model above is unavailable; script_gen also asks
-  # Gemini's models endpoint for current generateContent-capable Flash models.
-  fallback_models: ["gemini-flash-latest", "gemini-2.5-flash"]
+  model: "gemini-3.5-flash-lite"
+  fallback_models: ["gemini-flash-latest", "gemini-3.6-flash"]
   temperature: 0.9
 
 brand:
-  name: "SURAAGNAMA"
-  hindi_name: "सुरागनामा"
-  handle: "@suraagnama"
-  tagline: "असली केस · असली सबूत · अनसुलझे सवाल"
-  closing_line: "फ़ाइल अभी बंद नहीं हुई।"
-  watermark_opacity: 0.10  # corner logo watermark on every frame
+  name: "YUVI"
+  hindi_name: "युवी"
+  handle: "@lavleshpensia5195"
+  tagline: "पैसा · सुरक्षा · सही जानकारी"
+  closing_line: "ऐसी ज़रूरी जानकारी के लिए फॉलो करें।"
+  watermark_opacity: 0.10
 
 render:
-  engine: "remotion"       # Remotion, with MoviePy as the emergency renderer
-                           # remotion auto-falls back to moviepy on any error
-  presentation: "media_only" # full-screen footage/images/maps, plain captions,
-                             # simple numbers and soft dissolves only
+  engine: "remotion"
+  presentation: "media_only"
 
-# Animated hero shots — Kling 2.6 Pro image-to-video on fal animates the
-# hook's first beat and the reveal scene (docs/HERO_SHOTS_SPEC.md).
-# QC-gated (vision_qc, free); a rejected clip ships its source still instead.
 hero_shots:
-  enabled: false           # 2026-11: OFF. AI video of a real case reads as
-                           # fabricated evidence and cost up to $1.20/video.
-                           # Hook/reveal now move via archival film, parallax
-                           # stills and case-file graphics ($0).
+  enabled: false
   model: "fal-ai/kling-video/v2.6/pro/image-to-video"
   fallback_model: "fal-ai/kling-video/v2.5-turbo/pro/image-to-video"
-  max_per_video: 2         # hook + reveal
-  seconds: 5               # fits max_shot_seconds: 5 — no renderer change
-  max_retries: 1           # ONE regenerate after QC reject, then keep the still
-  audio: false             # sfx.py + mastering own the soundtrack
-  in_shorts: false         # long-form only for now
-  max_usd_per_video: 1.20  # hard cost gate: 2 shots + 1 retry + margin
+  max_per_video: 2
+  seconds: 5
+  max_retries: 1
+  audio: false
+  in_shorts: false
+  max_usd_per_video: 1.20
 
 thumbnail:
-  ai_provider: "gemini"    # thumbnails use the FREE Gemini image tier —
-                           # paid FLUX credits stay reserved for in-video shots
+  ai_provider: "gemini"
 
 ai_images:
-  enabled: true            # AI-generated stills for scenes stock can't cover
-  # Frame-zero quality lane: three genuinely different FLUX.2 Pro concepts,
-  # one opening-specific Gemini vision judge, and only the winner ships.
-  # At 1920x1080 the estimate is ~$0.12/candidate (~$0.36/video); the hard
-  # ceiling prevents config mistakes from turning this into open-ended spend.
+  enabled: true
   premium_hook:
     enabled: true
     longform_only: true
@@ -201,137 +122,97 @@ ai_images:
     candidates: 3
     estimated_usd_per_candidate: 0.12
     max_usd_per_video: 0.40
-    min_luma: 30           # reject murky first frames before vision ranking
-    min_contrast: 18       # reject flat/washed-out generations locally
-    fallback_to_standard: false # avoid a second paid call; normal beat fallback
-                                # still runs if the Pro candidate lane fails
-  # FLUX via fal.ai — used automatically when the FAL_KEY secret is set.
-  # Signature-shot quality; ~$0.05/image (dev) — a video costs ~$0.20.
+    min_luma: 30
+    min_contrast: 18
+    fallback_to_standard: false
   flux_model: "fal-ai/flux/dev"
-  flux_fallback: "fal-ai/flux/schnell"   # ~10x cheaper, slightly softer
-  max_per_video_flux: 4    # richer AI visuals when FLUX is on
-  # Gemini image API — free fallback (~500/day) when no FAL_KEY:
+  flux_fallback: "fal-ai/flux/schnell"
+  max_per_video_flux: 4
   max_per_video: 2
-  # FLUX rescue stills for beats whose stock video failed or was QC-rejected —
-  # targeted spend exactly where the narration binding is weakest:
   rescue_budget: 6
-  model: "gemini-2.5-flash-image"
-  fallback_models: ["gemini-3-flash-image", "gemini-2.0-flash-preview-image-generation"]
+  model: "gemini-3-flash-image"
+  fallback_models: ["gemini-3.5-flash-lite", "gemini-2.5-flash-image"]
 
-short:                     # vertical Shorts/Reels (Make Short workflow, Tue/Thu/Sat)
-  # ADAPTIVE length: the script decides inside this band — one crisp fact
-  # lands near min; a richer single claim uses the top.
-  #
-  # Band widened 40-55 -> 25-90 on 2026-07-24 from the first analytics window.
-  # The three best-retaining Shorts all sat OUTSIDE the old band and were only
-  # produced because the word budget was never enforced:
-  #   83s "NASA ... सिग्नल मिला"        185.5% (loops)
-  #   21s "गायब होते द्वीप"             104.4% (loops)
-  #   68s "सौरमंडल में ... मेहमान"       58.6%
-  # Everything inside 40-55s retained 27-38%. Length was never the variable —
-  # topic SHAPE was (see pipeline/topic_shape.py); the band just has to be
-  # wide enough to stop truncating a claim that needs 80s and stop padding one
-  # that is done in 25s.
-  topic_shape: single_claim  # Shorts take one-claim topics only; checkpoint
-                             # journeys route to long-form, which can pay them off
-  min_seconds: 25          # a single jolting claim can land this fast (21s -> 104%)
-  max_seconds: 90
-  target_seconds: 55       # midpoint; used for overrun warning + loop tail
-  rescue_budget: 3         # AI stills for scenes where stock found nothing
-  wpm: 100                 # REAL Sarvam Hindi pace incl. pauses (measured ~95-105;
-                           # the 130 planning rate produced 38s shorts from 28s targets)
+short:
+  topic_shape: single_claim
+  min_seconds: 25
+  max_seconds: 65
+  target_seconds: 40
+  rescue_budget: 3
+  wpm: 100
   scenes_min: 4
   scenes_max: 6
-  crossfade: 0.25          # faster cuts than long-form
-  max_shot_seconds: 2.4    # fast novelty; renderer now treats this as a hard ceiling
-  captions_max_chars: 24   # short thought groups for clean plain captions
-  caption_y: 0.62          # centered-low, inside the Shorts UI safe zone
-  music_volume: 0.18       # music matters more in shorts
-  loop_tail_seconds: 0.20  # brief completed-sentence breath before replay
+  crossfade: 0.25
+  max_shot_seconds: 2.4
+  captions_max_chars: 24
+  caption_y: 0.62
+  music_volume: 0.18
+  loop_tail_seconds: 0.20
   tts_speed: 1.0
   ai_images_max: 1
-  ai_images_max_flux: 2    # when FAL_KEY is set
-  visual_beats:            # semantic beats for shorts: imagery changes with
-    enabled: true          # the spoken idea, not a rotation timer
-    hook_max_seconds: 1.6  # faster semantic changes on the hook scene
-    max_seconds: 2.4       # matches the portrait shot ceiling
+  ai_images_max_flux: 2
+  visual_beats:
+    enabled: true
+    hook_max_seconds: 1.6
+    max_seconds: 2.4
     min_per_scene: 1
     max_per_scene: 6
 
 music:
-  volume: 0.12             # 0 disables music even if files exist
+  volume: 0.12
   fade: 1.5
-  auto_ambient: true       # synthesize a loop-safe cinematic bed when music/ is empty
+  auto_ambient: true
 
 audio_mastering:
   enabled: true
-  target_lufs: -14.0       # competitive mobile loudness; YouTube can turn down safely
+  target_lufs: -14.0
   true_peak_db: -1.5
   lra: 7.0
 
-sfx:                       # synthesized sound design (whoosh/riser/hit)
+sfx:
   enabled: true
   volume: 0.5
-  scene_whoosh: false      # calm-investigator grammar: no whoosh on every
-                           # cut; a low swell only into reveal/urgent scenes
+  scene_whoosh: false
 
 qc:
-  visual_check: true       # Gemini vision sanity-checks every stock clip
-                           # unchecked stock is rejected before the render
-  frames: 3                # sample 20/50/80% of each stock clip, not just one frame
-  max_upscale: 1.25        # reject obvious blur after portrait crop/upscale
-  max_requests_per_video: 120 # archival lane adds checks; still well inside
-                              # Gemini's free daily quota
-  render_audit_required: true  # skipped/errored audit is INDETERMINATE and
-                               # drafts the release instead of claiming clean
+  visual_check: true
+  frames: 3
+  max_upscale: 1.25
+  max_requests_per_video: 120
+  render_audit_required: true
 
 maps:
-  enabled: true            # animated map-zoom scenes for place-based topics
-  max_fullscreen_seconds: 5.5 # orient once, then cut to scene-specific imagery
+  enabled: true
+  max_fullscreen_seconds: 5.5
 
 captions:
   enabled: true
-  max_chars: 30            # per caption line (Devanagari glyphs run wider)
+  max_chars: 30
   font_size: 58
-  align: true              # Sarvam STT word timestamps; heuristic fallback on error
-  align_window_seconds: 25 # Sarvam REST requests stay under its short-audio limit
+  align: true
+  align_window_seconds: 25
 
 factcheck:
-  enabled: true            # Gemini Google Search review before TTS
-  max_claims: 24           # broad enough to catch folklore presented as fact
-  batch_size: 8            # three smaller grounded reviews beat one shallow pass
-  gate: true               # ANY unsupported public claim drafts the release
-  required: true           # provider failure is indeterminate, never "clean"
+  enabled: true
+  max_claims: 24
+  batch_size: 8
+  gate: true
+  required: true
 
-# ── 2026-11 quality overhaul (docs/QUALITY_OVERHAUL.md) ─────────────────
-# Real cases are told with real records. Every beat searches public-domain
-# archives (Wikimedia Commons, Library of Congress, Internet Archive film +
-# images) BEFORE Pexels; each hit must pass a relevance pre-filter, a
-# license filter (PD / CC0 / CC BY / CC BY-SA only — never NC/ND) and an
-# archival-aware vision check. All free, keyless and fail-open.
 archival:
   enabled: true
-  first: true                       # archival before stock on every beat
+  first: true
   providers: ["commons", "loc", "ia_film", "ia_image"]
-  max_vision_checks_per_video: 45   # budget for this lane inside qc above
-  max_still_upscale: 1.9            # stills render framed (contain), not cropped
-  max_film_upscale: 2.4             # period film grain is part of the look
+  max_vision_checks_per_video: 45
+  max_still_upscale: 1.9
+  max_film_upscale: 2.4
 
-# Grounded case brief BEFORE the script (one free Gemini + Google Search call):
-# dated timeline, people/roles, evidence, theories with their problems, what
-# stays unexplained, archive search terms. Saved as research_brief.json.
 research:
   enabled: true
 
-# Case-file graphics — the channel's visual signature (document, timeline,
-# clue tag, witness quote, theory verdict). 3-6 per video, word-synced to the
-# narration, each on screen ~5s over dimmed footage.
 case_graphics:
   enabled: true
   seconds: 5.2
 
-# AI "hero pose" stills of the case anchor at hook/reveal/payoff. Off: real
-# archival records + the FLUX premium hook carry those beats honestly now.
 hero_poses:
   enabled: false
-
